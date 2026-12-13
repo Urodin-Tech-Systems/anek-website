@@ -1,4 +1,4 @@
-export interface ProjectDef {
+﻿export interface ProjectDef {
   slug: string;
   title: string;
   category: string;
@@ -48,13 +48,13 @@ export const company = {
   address: "P.O. Box X92, Lilongwe, Malawi",
   phones: ["+265 999 300 826", "+265 888 917 233"],
   email: "info@anek.mw",
-  hours: "Monday–Friday, 08:00–17:00 CAT",
+  hours: "Mondayâ€“Friday, 08:00â€“17:00 CAT",
   latitude: -13.9568278,
   longitude: 33.7629555,
   mapsUrl:
     "https://www.google.com/maps/place/Anek+Construction/@-13.9568226,33.7603806,17z/data=!3m1!4b1!4m6!3m5!1s0x1921d3002f708893:0xc8b8cf33e7799060!8m2!3d-13.9568278!4d33.7629555!16s%2Fg%2F11mcnks567?entry=ttu&g_ep=EgoyMDI2MTIwOS4wIKXMDSoASAFQAw%3D%3D",
   values: [
-    { title: "Safety first", text: "Safe delivery is non-negotiable — for our people, clients and communities." },
+    { title: "Safety first", text: "Safe delivery is non-negotiable â€” for our people, clients and communities." },
     { title: "On time, on budget", text: "Disciplined planning and cost control on every engagement." },
     { title: "Quality workmanship", text: "Durable construction that serves Malawi for decades." },
     { title: "Integrity", text: "Clear communication and honest dealing with every partner." },
@@ -67,7 +67,7 @@ export const services: ServiceDef[] = [
     title: "Civil Works",
     short: "Earthworks, concrete works, sewer systems, roads and bridges.",
     description:
-      "Comprehensive civil engineering delivered across Malawi — from earthworks and concrete structures to sewer systems, roads and bridges. Anek combines disciplined site management with practical engineering to produce infrastructure that lasts.",
+      "Comprehensive civil engineering delivered across Malawi â€” from earthworks and concrete structures to sewer systems, roads and bridges. Anek combines disciplined site management with practical engineering to produce infrastructure that lasts.",
     includes: ["Earthworks", "Concrete works", "Sewer systems", "Roads and bridges"],
     image: "/images/services/civil.svg",
     imageAlt: "Illustration of civil engineering works with an excavator and drainage infrastructure",
@@ -79,7 +79,7 @@ export const services: ServiceDef[] = [
     title: "Building Construction",
     short: "Commercial buildings, schools and institutional infrastructure.",
     description:
-      "Construction of commercial buildings, schools and institutional infrastructure — buildings designed for their communities and built to serve for generations.",
+      "Construction of commercial buildings, schools and institutional infrastructure â€” buildings designed for their communities and built to serve for generations.",
     includes: ["Commercial buildings", "Schools", "Institutional infrastructure"],
     image: "/images/services/building.svg",
     imageAlt: "Illustration of a school and institutional building under construction",
@@ -91,7 +91,7 @@ export const services: ServiceDef[] = [
     title: "Steel Container Installations",
     short: "Plinth construction and steel container installation.",
     description:
-      "Construction of plinths and installation of steel containers for facilities such as data centres — precise civil foundations with reliable installation.",
+      "Construction of plinths and installation of steel containers for facilities such as data centres â€” precise civil foundations with reliable installation.",
     includes: ["Plinth construction", "Steel container installation"],
     image: "/images/services/container.svg",
     imageAlt: "Illustration of a steel container being installed on a concrete plinth",
@@ -103,7 +103,7 @@ export const services: ServiceDef[] = [
     title: "Road Maintenance",
     short: "Drainage, grading and road repairs that keep routes passable.",
     description:
-      "Routine and preventive road maintenance including drainage, grading and repairs — keeping trunk and district roads safe and passable for the communities that depend on them.",
+      "Routine and preventive road maintenance including drainage, grading and repairs â€” keeping trunk and district roads safe and passable for the communities that depend on them.",
     includes: ["Drainage", "Grading", "Road repairs"],
     image: "/images/services/road.svg",
     imageAlt: "Illustration of road grading and maintenance works",
@@ -115,7 +115,7 @@ export const services: ServiceDef[] = [
     title: "Supply and Installation",
     short: "Quarry stone, sand and structural components, supplied and installed.",
     description:
-      "Supply of construction materials such as quarry stone, sand and structural components, with installation where required — a dependable link in Malawi's construction supply chain.",
+      "Supply of construction materials such as quarry stone, sand and structural components, with installation where required â€” a dependable link in Malawi's construction supply chain.",
     includes: ["Quarry stone", "Sand", "Structural components"],
     image: "/images/services/supply.svg",
     imageAlt: "Illustration of quarry materials and construction supply yard",
@@ -146,7 +146,7 @@ export const projects: ProjectDef[] = [
     slug: "sewerage-network-projects",
     title: "Sewerage Network Projects",
     category: "Civil Works",
-    status: "ongoing",
+    status: "completed",
     location: "Malawi",
     summary: "Sewer lines and drainage infrastructure.",
     description:
@@ -178,7 +178,7 @@ export const projects: ProjectDef[] = [
     slug: "kasungu-trunk-and-district-roads",
     title: "Kasungu Trunk and District Roads",
     category: "Road Maintenance",
-    status: "ongoing",
+    status: "completed",
     location: "Kasungu",
     summary: "Maintenance of trunk and district roads in Kasungu.",
     description:
@@ -228,3 +228,4 @@ export const team: TeamDef[] = [
 ];
 
 export const testimonials: { quote: string; attribution: string; published: boolean }[] = [];
+
