@@ -37,7 +37,7 @@ Status is recorded honestly: "done" means implemented **and** verified (see
 
 - [x] **Local launch re-activated and re-verified** (Postgres 5447 + Mailpit 8037 + app/CMS 3107): fresh local Administrator/Editor test accounts verified by real logins, editor-permission probes, draft-invisibility, media upload/retrieval, enquiry 201/422 + Mailpit capture — see `docs/TESTING.md`. Owner UAT guide: `docs/USER-ACCEPTANCE-TEST.md`
 - [x] Production-readiness plan with costed hosting options written (`docs/PRODUCTION-READINESS.md`) — decisions there still require owner approval; nothing purchased or deployed
-- [x] **Final refinements:** photographic hero without text overlay (homepage), all four projects marked Completed, Payload/Next.js root-layout separation (`app/(frontend)` + `app/(payload)`) fixing `/admin` hydration/nesting — see `docs/TESTING.md`
+- [x] **Final refinements:** marketing hero over the existing featured-project imagery (headline, supporting statement, Explore Our Projects / Our Services CTAs; 6s carousel retained), all four projects marked Completed, Payload/Next.js root-layout separation (`app/(frontend)` + `app/(payload)`) fixing `/admin` hydration/nesting — see `docs/TESTING.md`
 - [x] Domain and email readiness plan written (`docs/DOMAIN-EMAIL-READINESS.md`) — primary/alternative domain options, DNS/email architecture, costs; nothing purchased
 
 - [ ] Provision hosting, managed PostgreSQL, persistent media storage, transactional SMTP
