@@ -14,6 +14,7 @@
     "payload": "payload",
     "seed": "tsx scripts/seed.ts",
     "create-admin": "tsx scripts/create-admin.ts",
+    "ensure-test-users": "tsx scripts/ensure-local-test-users.ts",
     "generate:images": "node scripts/generate-images.mjs",
     "generate:profile": "node scripts/generate-company-profile.mjs"
   },

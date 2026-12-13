@@ -24,7 +24,7 @@ enquiry handling — administered through a CMS by authorised internal staff
 with no code changes for routine content updates.
 
 Business objectives: credible corporate presence; clear services; organised
-completed/ongoing portfolio with individual project pages; accessible
+completed portfolio (all four current projects Completed) with individual project pages; accessible
 quotation/enquiry channel with genuine backend processing; search visibility;
 content maintainable by internal administrators/editors.
 
@@ -59,7 +59,7 @@ Each service has `/services` (list) and `/services/[slug]` (detail) pages.
 | `girls-secondary-school-chiwembu` | Girls Secondary School at Chiwembu Village | Building Construction | Chiwembu Village |
 | `kasungu-trunk-and-district-roads` | Kasungu Trunk and District Roads | Road Maintenance | Kasungu |
 
-Each project supports title, slug, category, status (Completed/Ongoing),
+Each project supports title, slug, category, status (Completed/Ongoing in CMS; all four current projects are Completed),
 location, client (only where publication is authorised — currently Lilongwe
 Water Board), summary, description, scope of work, main image with an explicit
 `imageKind` (illustration vs photograph), featured flag, publication flag and
@@ -89,7 +89,7 @@ approved version is issued.
 | `/` | Hero (featured-project carousel, pause-on-hover, keyboard-accessible dots), introduction, services, featured projects, mission/vision, approved testimonials, CTA |
 | `/about` | Background, mission/vision, values, team preview |
 | `/services`, `/services/[slug]` | Service catalogue and detail pages with related projects |
-| `/projects`, `/projects/[slug]` | Portfolio with server-side status/category filters (`?status=completed|ongoing`, `?category=`), detail pages with scope, JSON-LD |
+| `/projects`, `/projects/[slug]` | Portfolio with server-side status/category filters (`?status=completed`, `?category=`), detail pages with scope, JSON-LD |
 | `/team` | Dedicated team page (v1 embedded team only inside About) |
 | `/company-profile` | Profile page + PDF download |
 | `/contact` | Contact details, map + directions, genuine enquiry form |

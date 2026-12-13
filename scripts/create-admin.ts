@@ -1,3 +1,4 @@
+import "./load-local-env.ts";
 import { getPayload } from "payload";
 import config from "../payload.config.ts";
 

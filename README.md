@@ -31,6 +31,7 @@ Mailpit inbox (captured enquiry emails): http://localhost:8037 — no real email
 | `npm run payload -- migrate` | Apply DB migrations |
 | `npm run seed` | Idempotent seed from `lib/content/defaults.ts` |
 | `npm run create-admin` | Bootstrap first administrator from env vars |
+| `npm run ensure-test-users` | Create/reset local Administrator + Editor test accounts from `.env.local` |
 | `npm run generate:images` | Regenerate SVG illustrations (`scripts/generate-images.mjs`) |
 | `npm run generate:profile` | Regenerate `public/company-profile.pdf` |
 
@@ -107,7 +108,7 @@ personal portfolio; developer-facing evidence lives in [`docs/`](docs/), not on 
   has been deployed, by approval requirement.
 - **Deferred until company input:** replacement of SVG illustrations with genuine project
   and team photographs, confirmation of contact details and of seeded project
-  Completed/Ongoing statuses (flagged in `docs/architecture/ARCHITECTURE.md` §13), and a
+  Project completion statuses (all four current projects Completed; flagged in `docs/architecture/ARCHITECTURE.md` §13), and a
   licence decision for this repository (none applied yet — ownership decision pending).
 
 ## Architecture in brief
@@ -159,6 +160,9 @@ personal portfolio; developer-facing evidence lives in [`docs/`](docs/), not on 
 - [Roadmap](docs/ROADMAP.md) — completed, in-progress and deferred work
 - [Testing](docs/TESTING.md) — what is tested and the recorded local results
 - [Security](docs/SECURITY.md) — roles, enquiry protection, secrets, backups
+- [User Acceptance Test](docs/USER-ACCEPTANCE-TEST.md) — guided hands-on test guide for the owner
+- [Domain and Email Readiness](docs/DOMAIN-EMAIL-READINESS.md) — domain, DNS and email options; decisions requiring approval (nothing purchased)
+- [Production Readiness](docs/PRODUCTION-READINESS.md) — costed hosting options and go-live checklist (planning only)
 - [Portfolio project record](docs/portfolio/ANEK-WEBSITE-PROJECT.md)
 - [CV / LinkedIn evidence summary](docs/portfolio/CV-LINKEDIN-EVIDENCE.md)
 - [Screenshots](docs/portfolio/screenshots/) — genuine captures from the running application

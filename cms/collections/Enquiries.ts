@@ -1,4 +1,4 @@
-import type { CollectionConfig } from "payload";
+﻿import type { CollectionConfig } from "payload";
 import nodemailer from "nodemailer";
 import { adminOnly, anyone, staffOnly } from "../access.ts";
 
@@ -9,10 +9,12 @@ async function notify(req: { payload: { logger: { info: (m: string) => void; war
     const transporter = nodemailer.createTransport({
       host: process.env.SMTP_HOST ?? "127.0.0.1",
       port: Number(process.env.SMTP_PORT ?? 1025),
-      secure: false,
+      secure: process.env.SMTP_SECURE === 'true' || Number(process.env.SMTP_PORT ?? 1025) === 465,
+      ...(process.env.SMTP_USER ? { auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS ?? '' } } : {}),
     });
     await transporter.sendMail({
-      from: process.env.SMTP_FROM ?? "website@anek.mw",
+      from: process.env.SMTP_FROM ?? process.env.EMAIL_FROM ?? "website@anek.mw",
+      replyTo: process.env.ENQUIRY_REPLY_TO ?? process.env.SMTP_REPLY_TO,
       to: to ?? "info@anek.mw",
       subject: `Website enquiry: ${String(req.data.subject ?? "")}`,
       text: `Name: ${String(req.data.name ?? "")}\nEmail: ${String(req.data.email ?? "")}\nPhone: ${String(req.data.phone ?? "")}\nOrganisation: ${String(req.data.organisation ?? "")}\nCategory: ${String(req.data.category ?? "")}\n\n${String(req.data.message ?? "")}`,
@@ -49,3 +51,5 @@ export const Enquiries: CollectionConfig = {
     { name: "status", type: "select", defaultValue: "new", options: ["new", "read", "responded", "closed"].map((v) => ({ label: v, value: v })), access: { create: () => false } },
   ],
 };
+
+
