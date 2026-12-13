@@ -33,7 +33,7 @@ function scene(kind, title) {
       p.push(`<path d="M${x} ${y + s} L${x + s / 2} ${y} L${x + s} ${y + s} Z" fill="${c}"/>`));
     p.push(`<rect x="180" y="545" width="840" height="26" fill="${NAVY}"/><rect x="880" y="350" width="170" height="75" fill="${ORANGE}"/><rect x="905" y="315" width="80" height="45" fill="${NAVY}"/>`);
   }
-  p.push(`<rect width="1200" height="675" fill="none" stroke="${NAVY}" stroke-width="10"/><text x="48" y="632" font-family="Arial, sans-serif" font-size="30" font-weight="700" fill="${NAVY}">${title}</text></svg>`);
+  p.push(`<rect width="1200" height="675" fill="none" stroke="${NAVY}" stroke-width="10"/></svg>`);
   return p.join("");
 }
 

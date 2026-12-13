@@ -50,7 +50,7 @@ A scripted pass against `npm start -p 3107` confirmed:
 
 ## Final refinements pass (December 2026)
 
-- Homepage hero: text overlay removed from `HeroCarousel` (heading, intro, CTA buttons and gradient removed); existing featured-project photographs, carousel timing, sizing and slide dots retained.
+- Homepage hero: text overlay removed from `HeroCarousel` (heading, intro, CTA buttons and gradient removed); existing featured-project photographs, carousel timing, sizing and slide dots retained. Baked-in caption text was also removed from the four project illustrations (and `scripts/generate-images.mjs`) so no words appear on the hero at mobile sizes, where the full artwork is visible.
 - Projects: all four seeded/CMS projects set to `status=completed` (verified in PostgreSQL and on public pages); public "Ongoing" filter chip removed; CMS status field and `published` control unchanged.
 - CMS layout: frontend moved to `app/(frontend)` with its own root layout; Payload keeps `app/(payload)` root layout; top-level `app/layout.tsx` removed. Verified: `/`, `/admin`, `/admin/login` (200, single html/body, no public header/footer in admin markup, no hydration errors in browser console).
 - Results: TypeScript typecheck pass, ESLint pass, unit tests 8/8 pass, production build pass (Next.js 16 route table shows separate frontend/Payload trees, `/api/contact` distinct from Payload `/api/[...slug]`).
