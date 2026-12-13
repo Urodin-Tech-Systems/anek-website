@@ -1,176 +1,42 @@
-"use client";
+import type { Metadata } from "next";
+import { Mail, MapPin, Phone, Clock, Navigation } from "lucide-react";
+import { PageHeader, CtaBand } from "@/components/site/ui";
+import ContactForm from "@/components/site/ContactForm";
+import { getCompany } from "@/lib/data";
 
-import { useState } from "react";
-import { Card, CardContent } from "@/components/ui/card";
+export const metadata: Metadata = { title: "Contact", description: "Contact Anek Construction in Lilongwe, Malawi — phone, email, directions and enquiry form." };
 
-export default function ContactPage() {
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    service: "",
-    message: "",
-  });
-
-  const handleChange = (e: any) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = (e: any) => {
-    e.preventDefault();
-
-    if (
-      !form.name ||
-      !form.email ||
-      !form.phone ||
-      !form.service ||
-      !form.message
-    ) {
-      alert("Please fill in all fields.");
-      return;
-    }
-
-    alert("Message submitted successfully!");
-
-    setForm({
-      name: "",
-      email: "",
-      phone: "",
-      service: "",
-      message: "",
-    });
-  };
-
+export default async function Contact() {
+  const company = await getCompany();
+  const embedSrc = `https://www.google.com/maps?q=${company.latitude},${company.longitude}&z=17&output=embed`;
   return (
-    <div className="bg-white text-gray-800">
-
-      {/* HEADER STRIP */}
-      <section className="py-12 text-center bg-gradient-to-r from-[#0B335A]/10 to-[#007BFF]/10">
-        <h1 className="text-3xl md:text-4xl font-bold text-[#0B335A]">
-          Contact Us
-        </h1>
-        <p className="mt-3 text-gray-600 max-w-2xl mx-auto">
-          We are ready to help you with project inquiries, quotations, and support.
-        </p>
-      </section>
-
-      {/* CONTACT INFO */}
-      <section className="max-w-5xl mx-auto px-4 py-12 text-center">
-        <h2 className="text-2xl font-bold text-[#0B335A]">
-          Our Office
-        </h2>
-
-        <p className="mt-4 text-gray-600">
-          Anek Construction, P.O. Box X92, Lilongwe, Malawi
-        </p>
-
-        <p className="mt-2 text-gray-600">
-          Phone:{" "}
-          <a className="text-[#007BFF]" href="tel:+265999300826">
-            +265 999 300 826
-          </a>{" "}
-          /{" "}
-          <a className="text-[#007BFF]" href="tel:+265888917233">
-            +265 888 917 233
+    <>
+      <PageHeader kicker="Get in touch" title="Contact us" intro="We are ready to help with project enquiries, quotations and support." />
+      <section className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 lg:grid-cols-5">
+        <div className="lg:col-span-2">
+          <h2 className="text-2xl font-extrabold text-[#0b2f4a]">Our office</h2>
+          <ul className="mt-5 space-y-4 text-slate-700">
+            <li className="flex gap-3"><MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#f26b1d]" /><span>Anek Construction<br />{company.address}</span></li>
+            {company.phones.map((p) => (
+              <li key={p} className="flex gap-3"><Phone className="h-5 w-5 shrink-0 text-[#f26b1d]" /><a href={`tel:${p.replace(/\s/g, "")}`} className="font-semibold hover:text-[#f26b1d]">{p}</a></li>
+            ))}
+            <li className="flex gap-3"><Mail className="h-5 w-5 shrink-0 text-[#f26b1d]" /><a href={`mailto:${company.email}`} className="font-semibold hover:text-[#f26b1d]">{company.email}</a></li>
+            <li className="flex gap-3"><Clock className="h-5 w-5 shrink-0 text-[#f26b1d]" />{company.hours}</li>
+          </ul>
+          <a href={company.mapsUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#0b2f4a] px-5 py-2.5 font-bold text-white hover:bg-[#f26b1d]">
+            <Navigation className="h-4 w-4" /> Get directions
           </a>
-        </p>
-
-        <p className="mt-2 text-gray-600">
-          Email:{" "}
-          <a className="text-[#007BFF]" href="mailto:info@anek.mw">
-            info@anek.mw
-          </a>
-        </p>
+          <div className="mt-8 overflow-hidden rounded-2xl ring-1 ring-slate-200">
+            <iframe title="Map showing Anek Construction location in Lilongwe" src={embedSrc} className="h-72 w-full" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+          </div>
+        </div>
+        <div className="rounded-2xl bg-white p-6 shadow-md ring-1 ring-slate-200 sm:p-8 lg:col-span-3">
+          <h2 className="text-2xl font-extrabold text-[#0b2f4a]">Send a message / request a quote</h2>
+          <p className="mt-2 text-slate-600">Enquiries are stored securely and emailed to the Anek team. We reply during office hours.</p>
+          <div className="mt-6"><ContactForm /></div>
+        </div>
       </section>
-
-      {/* CONTACT FORM */}
-      <section className="max-w-3xl mx-auto px-4 pb-12">
-        <Card className="shadow-lg">
-          <CardContent className="p-6">
-
-            <h2 className="text-xl font-bold text-center text-[#007BFF] mb-6">
-              Send a Message / Request Quote
-            </h2>
-
-            <form onSubmit={handleSubmit} className="space-y-4">
-
-              <input
-                type="text"
-                name="name"
-                placeholder="Full Name"
-                value={form.name}
-                onChange={handleChange}
-                className="w-full p-3 border rounded-lg"
-              />
-
-              <input
-                type="email"
-                name="email"
-                placeholder="Email Address"
-                value={form.email}
-                onChange={handleChange}
-                className="w-full p-3 border rounded-lg"
-              />
-
-              <input
-                type="tel"
-                name="phone"
-                placeholder="Phone Number"
-                value={form.phone}
-                onChange={handleChange}
-                className="w-full p-3 border rounded-lg"
-              />
-
-              <select
-                name="service"
-                value={form.service}
-                onChange={handleChange}
-                className="w-full p-3 border rounded-lg"
-              >
-                <option value="">Select Service</option>
-                <option value="Civil Works">Civil Works</option>
-                <option value="Building Construction">Building Construction</option>
-                <option value="Road Maintenance">Road Maintenance</option>
-                <option value="Supply & Installation">Supply & Installation</option>
-              </select>
-
-              <textarea
-                name="message"
-                placeholder="Your Message"
-                value={form.message}
-                onChange={handleChange}
-                className="w-full p-3 border rounded-lg h-32"
-              />
-
-              <button
-                type="submit"
-                className="w-full bg-[#007BFF] text-white py-3 rounded-lg hover:bg-blue-700 transition"
-              >
-                Submit
-              </button>
-
-            </form>
-          </CardContent>
-        </Card>
-      </section>
-
-      {/* MAP SECTION */}
-      <section className="max-w-6xl mx-auto px-4 pb-12 grid md:grid-cols-2 gap-4">
-        <iframe
-          className="w-full h-80 rounded-lg"
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3..."
-          loading="lazy"
-        />
-        <iframe
-          className="w-full h-80 rounded-lg"
-          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3..."
-          loading="lazy"
-        />
-      </section>
-
-      {/* 🔵 CONSISTENT BRAND BASE (FIXED FOOTER CONNECTOR) */}
-      <section className="h-24 bg-[#0B335A]" />
-
-    </div>
+      <CtaBand title="Prefer to talk?" text={`Call ${company.phones.join(" or ")} during office hours.`} />
+    </>
   );
 }

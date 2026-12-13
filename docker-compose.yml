@@ -1,0 +1,26 @@
+name: anek-website
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: anek-website-db
+    environment:
+      POSTGRES_DB: anek
+      POSTGRES_USER: anek
+      POSTGRES_PASSWORD: ${ANEK_DB_PASSWORD:-anek_dev}
+    ports:
+      - "127.0.0.1:5447:5432"
+    volumes:
+      - anek_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U anek -d anek"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+  mail:
+    image: axllent/mailpit:latest
+    container_name: anek-website-mail
+    ports:
+      - "127.0.0.1:8037:8025"  # Mailpit web UI
+      - "127.0.0.1:8025:1025"  # SMTP capture (dev only)
+volumes:
+  anek_pgdata:

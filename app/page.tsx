@@ -1,142 +1,116 @@
-"use client";
-
-import { useState, useEffect } from "react";
+import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import { Menu, X } from "lucide-react";
+import { ArrowRight, CheckCircle2, HardHat, Building2, Container, Route, Package } from "lucide-react";
+import HeroCarousel from "@/components/site/HeroCarousel";
+import { CtaBand, ProjectCard } from "@/components/site/ui";
+import { getCompany, getProjects, getServices, getTestimonials } from "@/lib/data";
 
-export default function Home() {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [currentSlide, setCurrentSlide] = useState(0);
+export const metadata: Metadata = {
+  title: "Anek Construction — Building Malawi with Excellence",
+  description: "Civil works, building construction, steel container installations, road maintenance and supply across Malawi since 2008.",
+};
 
-  const slides = [
-    {
-      title: "Lilongwe Water Board Data Center",
-      desc: "High-quality construction of a steel container plinth.",
-    },
-    {
-      title: "Sewerage Network Projects",
-      desc: "Efficient construction of sewer lines and infrastructure.",
-    },
-    {
-      title: "Girls Secondary School",
-      desc: "Modern educational facility construction.",
-    },
-  ];
+const icons = [HardHat, Building2, Container, Route, Package];
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % slides.length);
-    }, 5000);
-    return () => clearInterval(interval);
-  }, []);
-
+export default async function Home() {
+  const [company, projects, services, testimonials] = await Promise.all([getCompany(), getProjects(), getServices(), getTestimonials()]);
+  const featured = projects.filter((p) => p.featured).slice(0, 3);
   return (
-    <div className="min-h-screen bg-white text-gray-800">
+    <>
+      <HeroCarousel projects={projects} />
 
-      {/* HERO */}
-      <section className="relative flex items-center justify-center text-center h-[80vh] bg-gradient-to-br from-[#0B335A] to-[#007BFF] text-white">
-        <div className="max-w-2xl space-y-6">
-          <h1 className="text-4xl md:text-5xl font-bold">
-            Building the Future with Excellence
-          </h1>
-          <p className="text-lg opacity-90">
-            Malawi’s trusted leader in civil engineering and construction,
-            delivering quality infrastructure and innovative building solutions.
-          </p>
-          <div className="flex justify-center gap-4">
-            <Button asChild>
-              <Link href="/about">Learn More</Link>
-            </Button>
-            <Button variant="outline" asChild>
-              <Link href="/contact" className="text-black">Get a Quote</Link>
-            </Button>
+      <section className="bg-white">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 lg:grid-cols-2">
+          <div>
+            <p className="text-sm font-bold tracking-[0.2em] text-[#f26b1d] uppercase">Who we are</p>
+            <h2 className="mt-3 text-3xl font-extrabold text-[#0b2f4a] sm:text-4xl">Malawi construction, delivered safely and on time</h2>
+            <p className="mt-4 text-lg text-slate-600">
+              Founded in {company.founded}, Anek Construction provides civil engineering and building solutions across
+          Malawi — {company.registration.replace("Registered", "registered")}
+            </p>
+            <ul className="mt-6 space-y-3">
+              {["On-time, on-budget delivery without compromising safety", "Civil, building, container and roads expertise under one roof", "Local knowledge of Malawi's infrastructure and communities"].map((t) => (
+                <li key={t} className="flex gap-2 text-slate-700"><CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#f26b1d]" />{t}</li>
+              ))}
+            </ul>
+            <Link href="/about" className="mt-8 inline-flex items-center gap-1 font-bold text-[#0b2f4a] hover:text-[#f26b1d]">About Anek Construction <ArrowRight className="h-4 w-4" /></Link>
+          </div>
+          <div className="relative h-80 overflow-hidden rounded-2xl shadow-lg">
+            <Image src="/images/about.svg" alt="Illustration of Anek Construction building and civil works" fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
           </div>
         </div>
       </section>
 
-      {/* QUICK LINKS / SERVICES PREVIEW */}
-      <section className="py-16 bg-gray-50">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-6 px-4">
-          {[
-            { title: "Services", link: "/services" },
-            { title: "Projects", link: "/projects" },
-            { title: "About Us", link: "/about" },
-            { title: "Contact", link: "/contact" },
-          ].map((item, i) => (
-            <Card
-              key={i}
-              className="hover:shadow-xl transition cursor-pointer"
-            >
-              <CardContent className="p-6 text-center">
-                <h3 className="text-lg font-semibold text-[#007BFF]">
-                  {item.title}
-                </h3>
-                <p className="text-sm mt-2 text-gray-600">
-                  Explore more about {item.title.toLowerCase()}.
-                </p>
-                <Link href={item.link}>
-                  <Button className="mt-4">View</Button>
+      <section className="bg-[#f7f2e7]">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-sm font-bold tracking-[0.2em] text-[#f26b1d] uppercase">What we do</p>
+              <h2 className="mt-2 text-3xl font-extrabold text-[#0b2f4a]">Our services</h2>
+            </div>
+            <Link href="/services" className="inline-flex items-center gap-1 font-bold text-[#0b2f4a] hover:text-[#f26b1d]">All services <ArrowRight className="h-4 w-4" /></Link>
+          </div>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {services.map((s, i) => {
+              const Icon = icons[i % icons.length];
+              return (
+                <Link key={s.slug} href={`/services/${s.slug}`} className="group rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 transition hover:shadow-lg">
+                  <span className="inline-flex rounded-xl bg-[#0b2f4a] p-3 text-white"><Icon className="h-6 w-6" /></span>
+                  <h3 className="mt-4 text-xl font-bold text-[#0b2f4a] group-hover:text-[#f26b1d]">{s.title}</h3>
+                  <p className="mt-2 text-slate-600">{s.short}</p>
                 </Link>
-              </CardContent>
-            </Card>
-          ))}
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      {/* PROJECTS SLIDER */}
-      <section className="py-16">
-        <div className="max-w-4xl mx-auto text-center">
-          <h2 className="text-2xl font-bold text-[#007BFF] mb-6">
-            Featured Projects
-          </h2>
-
-          <Card className="p-6">
-            <CardContent>
-              <h3 className="text-xl font-semibold">
-                {slides[currentSlide].title}
-              </h3>
-              <p className="text-gray-600 mt-2">
-                {slides[currentSlide].desc}
-              </p>
-
-              <div className="flex justify-center gap-4 mt-6">
-                <Button
-                  variant="outline"
-                  onClick={() =>
-                    setCurrentSlide(
-                      (currentSlide - 1 + slides.length) % slides.length
-                    )
-                  }
-                >
-                  Prev
-                </Button>
-                <Button
-                  onClick={() =>
-                    setCurrentSlide((currentSlide + 1) % slides.length)
-                  }
-                >
-                  Next
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
+      <section className="bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="text-sm font-bold tracking-[0.2em] text-[#f26b1d] uppercase">Portfolio</p>
+              <h2 className="mt-2 text-3xl font-extrabold text-[#0b2f4a]">Featured projects</h2>
+            </div>
+            <Link href="/projects" className="inline-flex items-center gap-1 font-bold text-[#0b2f4a] hover:text-[#f26b1d]">All projects <ArrowRight className="h-4 w-4" /></Link>
+          </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {featured.map((p) => <ProjectCard key={p.slug} project={p} />)}
+          </div>
         </div>
       </section>
 
-      {/* CTA SECTION */}
-      <section className="bg-[#0B335A] text-white py-16 text-center">
-        <h2 className="text-2xl font-bold">
-          Ready to Start Your Project?
-        </h2>
-        <p className="mt-2 opacity-80">
-          Let’s build something great together.
-        </p>
-        <Button className="mt-6" asChild>
-          <Link href="/contact">Request a Quote</Link>
-        </Button>
+      <section className="bg-[#0b2f4a] text-white">
+        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 md:grid-cols-2">
+          <div>
+            <p className="text-sm font-bold tracking-[0.2em] text-orange-400 uppercase">Our mission</p>
+            <p className="mt-3 text-2xl leading-snug font-semibold">{company.mission}</p>
+          </div>
+          <div>
+            <p className="text-sm font-bold tracking-[0.2em] text-orange-400 uppercase">Our vision</p>
+            <p className="mt-3 text-2xl leading-snug font-semibold">{company.vision}</p>
+          </div>
+        </div>
       </section>
-    </div>
+
+      {testimonials.length ? (
+        <section className="bg-[#f7f2e7]">
+          <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6">
+            <h2 className="text-3xl font-extrabold text-[#0b2f4a]">What partners say</h2>
+            <div className="mt-8 grid gap-6 md:grid-cols-2">
+              {testimonials.map((t, i) => (
+                <figure key={i} className="rounded-2xl bg-white p-6 ring-1 ring-slate-200">
+                  <blockquote className="text-lg text-slate-700">“{t.quote}”</blockquote>
+                  <figcaption className="mt-3 font-bold text-[#0b2f4a]">{t.attribution}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      <CtaBand />
+    </>
   );
 }

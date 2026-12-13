@@ -1,110 +1,38 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { ArrowRight } from "lucide-react";
+import { PageHeader, CtaBand } from "@/components/site/ui";
+import { getServices } from "@/lib/data";
 
-export default function Services() {
-  const services = [
-    {
-      title: "Civil Works",
-      desc: "Comprehensive civil engineering including earthworks, concrete works, sewer systems, roads, and bridges.",
-      example: "Sewerage Network Construction in Lilongwe",
-      image: "/images/services/civil.jpg",
-    },
-    {
-      title: "Building Construction",
-      desc: "Construction of commercial buildings, schools, and institutional infrastructure projects.",
-      example: "Girls Secondary School at Chiwembu Village",
-      image: "/images/services/building.jpg",
-    },
-    {
-      title: "Steel Container Installations",
-      desc: "Construction of plinths and installation of steel containers for facilities like data centers.",
-      example: "Data Center Plinth for Lilongwe Water Board",
-      image: "/images/services/container.jpg",
-    },
-    {
-      title: "Road Maintenance",
-      desc: "Routine and preventive road maintenance including drainage, grading, and repairs.",
-      example: "Kasungu Trunk and District Roads",
-      image: "/images/services/road.jpg",
-    },
-    {
-      title: "Supply & Installation",
-      desc: "Supply of construction materials such as quarry stone, sand, and structural components.",
-      example: "Material supply for large infrastructure projects",
-      image: "/images/services/supply.jpg",
-    },
-  ];
+export const metadata: Metadata = { title: "Services", description: "Civil works, building construction, steel container installations, road maintenance and supply and installation in Malawi." };
 
+export default async function Services() {
+  const services = await getServices();
   return (
-    <div className="bg-white text-gray-800">
-      {/* HEADER SECTION (lightweight like About) */}
-      <section className="py-12 text-center bg-gradient-to-r from-[#0B335A]/10 to-[#007BFF]/10">
-        <h1 className="text-3xl md:text-4xl font-bold text-[#0B335A]">
-          Our Services
-        </h1>
-        <p className="mt-3 text-gray-600 max-w-2xl mx-auto">
-          Delivering innovative, reliable, and high-quality construction solutions across Malawi.
-        </p>
-      </section>
-
-      {/* INTRO */}
-      <section className="max-w-5xl mx-auto px-4 py-12 text-center">
-        <p className="text-lg text-gray-600">
-          Anek Construction offers a wide range of civil engineering and construction services, from large-scale infrastructure to specialized building works. Our experienced team ensures quality, efficiency, and reliability in every project.
-        </p>
-      </section>
-
-      {/* SERVICES LIST */}
-      <section className="max-w-6xl mx-auto px-4 pb-16 space-y-12">
-        {services.map((service, i) => (
-          <div
-            key={i}
-            className={`grid md:grid-cols-2 gap-8 items-center ${
-              i % 2 !== 0 ? "md:flex-row-reverse" : ""
-            }`}
-          >
-            {/* IMAGE */}
-            <div className="relative w-full h-64 rounded-2xl overflow-hidden">
-              <Image
-                src={service.image}
-                alt={service.title}
-                fill
-                className="object-cover"
-              />
+    <>
+      <PageHeader kicker="What we do" title="Our services" intro="Delivering innovative, reliable and high-quality construction solutions across Malawi." />
+      <section className="mx-auto max-w-7xl space-y-14 px-4 py-16 sm:px-6">
+        {services.map((s, i) => (
+          <div key={s.slug} className={`grid items-center gap-8 lg:grid-cols-2 ${i % 2 ? "lg:[&>*:first-child]:order-2" : ""}`}>
+            <div className="relative h-72 overflow-hidden rounded-2xl shadow-md">
+              <Image src={s.image} alt={s.imageAlt} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
             </div>
-
-            {/* TEXT */}
             <div>
-              <h2 className="text-xl font-semibold text-[#007BFF]">
-                {service.title}
-              </h2>
-              <p className="mt-3 text-gray-600">{service.desc}</p>
-              <p className="mt-2 text-sm italic text-gray-500">
-                Example: {service.example}
-              </p>
-
-              <Button className="mt-4" asChild>
-                <Link href="/contact">Request Service</Link>
-              </Button>
+              <h2 className="text-3xl font-extrabold text-[#0b2f4a]">{s.title}</h2>
+              <p className="mt-3 text-lg text-slate-600">{s.description}</p>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {s.includes.map((inc) => <li key={inc} className="rounded-full bg-[#f7f2e7] px-3 py-1 text-sm font-semibold text-[#0b2f4a] ring-1 ring-orange-200">{inc}</li>)}
+              </ul>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Link href={`/services/${s.slug}`} className="inline-flex items-center gap-1 rounded-lg bg-[#0b2f4a] px-5 py-2.5 font-bold text-white hover:bg-[#f26b1d]">Service details <ArrowRight className="h-4 w-4" /></Link>
+                <Link href="/contact" className="inline-flex items-center rounded-lg border-2 border-[#0b2f4a] px-5 py-2.5 font-bold text-[#0b2f4a] hover:border-[#f26b1d] hover:text-[#f26b1d]">Request this service</Link>
+              </div>
             </div>
           </div>
         ))}
       </section>
-
-      {/* CTA */}
-      <section className="bg-[#0B335A] text-white py-16 text-center">
-        <h2 className="text-2xl font-bold">
-          Need a Reliable Construction Partner?
-        </h2>
-        <p className="mt-2 opacity-80">
-          Let’s discuss your project and deliver excellence together.
-        </p>
-        <Button className="mt-6" asChild>
-          <Link href="/contact">Get a Quote</Link>
-        </Button>
-      </section>
-    </div>
+      <CtaBand title="Need a reliable construction partner?" text="Let's discuss your project and deliver excellence together." />
+    </>
   );
 }
