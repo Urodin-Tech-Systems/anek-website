@@ -3,7 +3,7 @@ import Link from "next/link";
 import { PageHeader, CtaBand, ProjectCard } from "@/components/site/ui";
 import { getProjects } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Projects", description: "Anek Construction project portfolio â€” completed civil, building, container and roads projects in Malawi." };
+export const metadata: Metadata = { title: "Projects", description: "Anek Construction project portfolio — completed civil, building, container and roads projects in Malawi." };
 
 export default async function Projects({ searchParams }: { searchParams: Promise<{ status?: string; category?: string }> }) {
   const { status, category } = await searchParams;
@@ -20,7 +20,7 @@ export default async function Projects({ searchParams }: { searchParams: Promise
         <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by status">
           <span className="mr-1 text-sm font-bold text-slate-500">Status:</span>
           {chip("All", "/projects", !status && !category)}
-          {chip("Completed", "/projects?status=completed", status === "completed")}`n        </div>
+          {chip("Completed", "/projects?status=completed", status === "completed")}        </div>
         <div className="mt-3 flex flex-wrap items-center gap-2" role="group" aria-label="Filter by category">
           <span className="mr-1 text-sm font-bold text-slate-500">Category:</span>
           {categories.map((c) => chip(c, `/projects?category=${encodeURIComponent(c)}`, category === c))}
@@ -41,4 +41,5 @@ export default async function Projects({ searchParams }: { searchParams: Promise
     </>
   );
 }
+
 
