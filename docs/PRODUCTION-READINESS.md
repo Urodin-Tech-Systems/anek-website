@@ -4,7 +4,7 @@ Planning only. **Nothing in this document has been purchased or deployed.**
 The application remains Next.js 16 + Payload CMS 3.80 (integrated at `/admin`)
 + PostgreSQL 16. Since the final-refinements pass, the frontend and Payload
 use **separate Next.js root layouts** (`app/(frontend)` for the public site,
-`app/(payload)` for `/admin`) so the two document shells never nest ? this
+`app/(payload)` for `/admin`) so the two document shells never nest — this
 removed the admin hydration mismatch and public header/footer leakage. All
 four seeded projects are now marked **Completed** (CMS `status` field kept
 for future records; `published` remains the separate publication control).
@@ -49,7 +49,7 @@ UTS will manage updates/backups — ≈ **US$6–15/mo** plus a few hours/month 
 maintenance. Either way the domain, database and admin accounts stay in
 Anek's name.
 
-## 3. Domain and DNS (decision required) ? see `docs/DOMAIN-EMAIL-READINESS.md` for the full domain/DNS/email plan
+## 3. Domain and DNS (decision required) — see `docs/DOMAIN-EMAIL-READINESS.md` for the full domain/DNS/email plan
 
 - **No domain has been purchased.** Confirm the name first (the code assumes
   `anek.mw` as a placeholder in example values only).
@@ -104,7 +104,9 @@ If media moves to R2/S3, add the storage adapter's variables
 ## 7. Content confirmations before go-live (from ARCHITECTURE §13)
 
 - [ ] Contact details: phones (+265 999 300 826, +265 888 917 233), email `info@anek.mw`, P.O. Box X92 Lilongwe, office hours Mon–Fri 08:00–17:00 CAT — **confirm all**.
-- [ ] Seeded project statuses (Completed/Ongoing), clients and scope details — management confirmation.
+- [ ] Seeded project publication details — all four seeded projects currently have
+  `status=completed` (CMS `status` field retained for future records); management
+  confirmation of project details and publication permissions is still pending.
 - [ ] Genuine project photographs + publication permissions; approved team photographs (replace labelled placeholders).
 - [ ] NCIC registration details if to be published; any certifications.
 - [ ] Approved company-profile PDF to replace the generated one.

@@ -91,9 +91,12 @@ production server during the final milestone:
 
 Implemented and verified locally; pushed to the UTS organisation repository with CI.
 Production deployment has **not** occurred and needs approval: hosting/database/media/email
-provisioning, domain/DNS/HTTPS, confirming contact details and seeded project statuses with
-Anek management, supplying genuine project/team photographs, and rehearsing a backup restore.
-That checklist is in the README's deployment section and `docs/ROADMAP.md`.
+provisioning, domain/DNS/HTTPS, confirming contact details with Anek management,
+supplying genuine project/team photographs, and rehearsing a backup restore. All four
+seeded project records currently have `status=completed`; management confirmation of
+project details and publication permissions remains a separate pending pre-launch
+activity and is not implied by that seeded status. That checklist is in the README's
+deployment section and `docs/ROADMAP.md`.
 
 ## Personal note on scope
 

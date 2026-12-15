@@ -1,7 +1,8 @@
 # ANEK CONSTRUCTION WEBSITE — ARCHITECTURE & FUNCTIONAL REQUIREMENTS
 
 **Version:** 2.0 (corrected after repository discovery, 2026-12-13)
-**Status:** Implemented baseline — ready for production deployment pending approval
+**Status:** Implemented and verified locally — production deployment has not been
+performed and remains pending separate approval and provisioning (see §10 and §13)
 **Local directory:** `C:\Users\fortu\UTS\Projects\anek-website`
 **GitHub (UTS):** `https://github.com/Urodin-Tech-Systems/anek-website`
 **Personal repository (preserved, untouched):** `https://github.com/fortunembwana/anek-construction`
@@ -59,13 +60,15 @@ Each service has `/services` (list) and `/services/[slug]` (detail) pages.
 | `girls-secondary-school-chiwembu` | Girls Secondary School at Chiwembu Village | Building Construction | Chiwembu Village |
 | `kasungu-trunk-and-district-roads` | Kasungu Trunk and District Roads | Road Maintenance | Kasungu |
 
-Each project supports title, slug, category, status (Completed/Ongoing in CMS; all four current projects are Completed),
-location, client (only where publication is authorised — currently Lilongwe
-Water Board), summary, description, scope of work, main image with an explicit
-`imageKind` (illustration vs photograph), featured flag, publication flag and
-display order. Financial amounts and confidential details are never published.
-Statuses in the seed data are editable in the CMS and flagged for management
-confirmation (see §13).
+Each project supports title, slug, category, status (Completed/Ongoing in CMS; all four
+seeded projects currently have `status: "completed"` in `lib/content/defaults.ts`,
+which `scripts/seed.ts` writes unchanged), location, client (only where publication
+is authorised — currently Lilongwe Water Board), summary, description, scope of work,
+main image with an explicit `imageKind` (illustration vs photograph), featured flag,
+publication flag and display order. Financial amounts and confidential details are
+never published. Management confirmation of project details and publication
+permissions remains a separate pre-launch activity (see §13); the seeded
+`status=completed` values do not imply that all company approvals have been obtained.
 
 ### 2.3 Contact (to confirm before production)
 
@@ -89,14 +92,16 @@ approved version is issued.
 | `/` | Hero (featured-project carousel, pause-on-hover, keyboard-accessible dots), introduction, services, featured projects, mission/vision, approved testimonials, CTA |
 | `/about` | Background, mission/vision, values, team preview |
 | `/services`, `/services/[slug]` | Service catalogue and detail pages with related projects |
-| `/projects`, `/projects/[slug]` | Portfolio with server-side status/category filters (`?status=completed`, `?category=`), detail pages with scope, JSON-LD |
+| `/projects`, `/projects/[slug]` | Portfolio with a Completed status filter chip and category filters (`?status=completed`, `?category=` supported server-side), detail pages with scope, JSON-LD |
 | `/team` | Dedicated team page (v1 embedded team only inside About) |
 | `/company-profile` | Profile page + PDF download |
 | `/contact` | Contact details, map + directions, genuine enquiry form |
 | `/admin` | Payload CMS (staff only) |
 
 Navigation: Home, About, Services, Projects, Team, Company Profile, Contact.
-Unknown routes render `app/not-found.tsx`; `app/loading.tsx` provides skeletons.
+Unknown routes render `app/(frontend)/not-found.tsx`; `app/(frontend)/loading.tsx`
+provides skeletons. The Payload admin uses its own separate root layout under
+`app/(payload)/`, so the public header/footer do not render around `/admin`.
 
 ## 4. CMS (Payload CMS + PostgreSQL)
 
@@ -238,7 +243,7 @@ paths, map/directions, PDF download, sitemap/robots, broken-link sweep.
 
 ## 12. GitHub strategy (executed)
 
-Local `main` (3 commits) kept `origin` = personal repo untouched; UTS added as
+Local `main` kept `origin` = personal repo untouched; UTS added as
 second remote `uts`; history pushed non-force to the empty
 `Urodin-Tech-Systems/anek-website` `main`. No force-push, no history rewrite,
 no duplicate repositories. Subsequent work: feature branches + PRs to `main`.
@@ -246,7 +251,11 @@ no duplicate repositories. Subsequent work: feature branches + PRs to `main`.
 ## 13. Outstanding confirmations (content, not blockers for build)
 
 1. Contact details (phones, email, postal address, office hours) — confirm before production.
-2. Project statuses/dates/locations/clients beyond the verified records; scope detail per project.
+2. Project publication details — all four seeded projects currently have
+   `status: "completed"`; management confirmation of project details (including any
+   dates, locations, clients and scope beyond the verified records) and publication
+   permissions is still pending. Do not treat the seeded completion status as company
+   approval to publish.
 3. Approved team photographs; actual project photographs + permissions.
 4. NCIC registration number/details if to be published; any certifications.
 5. Domain/DNS ownership (`anek.mw`?), hosting + database + email provider choices and budget approval.

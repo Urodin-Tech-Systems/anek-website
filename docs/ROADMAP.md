@@ -31,18 +31,29 @@ Status is recorded honestly: "done" means implemented **and** verified (see
   description/topics set
 - [x] CI green on GitHub after fixing a lockfile gap (`yaml` peer of Vite/Vitest was
   missing from the lockfile; added as an explicit devDependency — no checks disabled)
-- [x] Final documentation reconciliation (this file, README, TESTING, SECURITY, portfolio record)
+- [x] Final documentation reconciliation (December 2026 correction pass): the obsolete
+  shared-root-layout limitation was removed from `docs/SECURITY.md` following the separate
+  `app/(frontend)` / `app/(payload)` root-layout fix in `docs/TESTING.md`; corrupted
+  characters in `docs/PRODUCTION-READINESS.md` were repaired; README and
+  `docs/architecture/ARCHITECTURE.md` now distinguish the four seeded projects'
+  `status=completed` records from the still-pending management confirmation of project
+  publication details. This completes the documentation reconciliation; it does not
+  complete any production activity listed below.
 
-## Remaining before production (requires approval / paid services)
+## Completed locally since the first writing (still not production)
 
 - [x] **Local launch re-activated and re-verified** (Postgres 5447 + Mailpit 8037 + app/CMS 3107): fresh local Administrator/Editor test accounts verified by real logins, editor-permission probes, draft-invisibility, media upload/retrieval, enquiry 201/422 + Mailpit capture — see `docs/TESTING.md`. Owner UAT guide: `docs/USER-ACCEPTANCE-TEST.md`
 - [x] Production-readiness plan with costed hosting options written (`docs/PRODUCTION-READINESS.md`) — decisions there still require owner approval; nothing purchased or deployed
 - [x] **Final refinements:** marketing hero over the existing featured-project imagery (headline, supporting statement, Explore Our Projects / Our Services CTAs; 6s carousel retained), all four projects marked Completed, Payload/Next.js root-layout separation (`app/(frontend)` + `app/(payload)`) fixing `/admin` hydration/nesting — see `docs/TESTING.md`
 - [x] Domain and email readiness plan written (`docs/DOMAIN-EMAIL-READINESS.md`) — primary/alternative domain options, DNS/email architecture, costs; nothing purchased
 
+## Remaining before production (requires approval / paid services)
+
 - [ ] Provision hosting, managed PostgreSQL, persistent media storage, transactional SMTP
 - [ ] Domain + DNS + HTTPS; set production environment variables; create production administrator
-- [ ] Confirm contact details and seeded project statuses with Anek management
+- [ ] Confirm company contact details with Anek management; confirm publication details
+  for the four seeded projects (all currently `status=completed` in seed/CMS data) —
+  completion status in the data does not by itself confirm publication approval
 - [ ] Replace illustrative imagery with genuine Anek project/team photographs when supplied
 - [ ] Nightly backup schedule (`pg_dump` + media) and a tested restore
 - [ ] Licence decision for this public repository (owner decision pending; none applied yet)

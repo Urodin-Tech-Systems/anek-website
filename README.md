@@ -81,12 +81,12 @@ The site is built for three audiences: prospective clients evaluating the compan
 and procurement staff looking for capability information, and authorised internal staff who
 maintain content through the CMS.
 
-The business problem addressed is simple: the previous representation of the company was a
-static site whose contact form did not submit anywhere, whose project links had no matching
-pages, and whose content could only be changed by editing source code. This rebuild keeps the
-existing Next.js foundation and company information, but adds a real CMS, genuine enquiry
-handling (validated server-side, stored in the database, emailed to the company inbox), working
-project pages, a downloadable company profile, and continuous integration that proves the
+The previous representation of the company was a static site whose contact form
+did not submit anywhere, whose project links had no matching pages, and whose
+content could only be changed by editing source code. This rebuild keeps the
+existing Next.js foundation and adds a CMS-backed site with server-side enquiry
+handling (validated, stored in the database, and emailed to the company inbox),
+working project pages, a downloadable company profile, and CI that runs the
 production build on every push.
 
 The public website speaks only for Anek Construction. It is not a UTS advertisement and not a
@@ -94,6 +94,9 @@ personal portfolio; developer-facing evidence lives in [`docs/`](docs/), not on 
 
 ## Project status (honest, as of December 2026)
 
+- **Development complete; production deployment not performed.** The remaining items
+  below are provisioning, company-approval and go-live activities, not unfinished
+  development.
 - **Implemented and verified locally:** public site (Home, About, Services, Projects with
   individual pages, Team, Contact, Company Profile), Payload CMS with administrator/editor
   roles enforced server-side, persistent enquiries with email notification (captured by Mailpit
@@ -103,13 +106,23 @@ personal portfolio; developer-facing evidence lives in [`docs/`](docs/), not on 
   runtime verification (all routes 200, invalid/honeypot enquiries rejected, editor
   delete denied with 403, unpublished content hidden publicly). See
   [`docs/TESTING.md`](docs/TESTING.md). Results are reproduced in CI; see the Actions tab.
-- **In progress / next:** production deployment provisioning (hosting, managed database,
-  media storage, transactional email, domain/DNS) — configuration is documented but nothing
-  has been deployed, by approval requirement.
-- **Deferred until company input:** replacement of SVG illustrations with genuine project
-  and team photographs, confirmation of contact details and of seeded project
-  Project completion statuses (all four current projects Completed; flagged in `docs/architecture/ARCHITECTURE.md` §13), and a
-  licence decision for this repository (none applied yet — ownership decision pending).
+  CI runs lint, typecheck, unit tests, migrations and the production build; it is
+  not a Playwright browser-test suite, and no such suite is claimed.
+- **Not deployed:** production hosting, production database, persistent media
+  storage, transactional email, domain registration/ownership confirmation and DNS
+  all remain pending. Configuration is documented in
+  [`docs/PRODUCTION-READINESS.md`](docs/PRODUCTION-READINESS.md) and
+  [`docs/DOMAIN-EMAIL-READINESS.md`](docs/DOMAIN-EMAIL-READINESS.md); nothing has
+  been purchased or deployed, by approval requirement.
+- **Seeded projects:** all four seeded project records currently have
+  `status=completed`. Management confirmation of project details and publication
+  permissions remains pending and is a separate pre-launch activity — the seeded
+  completion status does not by itself confirm that approval (see
+  [`docs/architecture/ARCHITECTURE.md`](docs/architecture/ARCHITECTURE.md) §13).
+- **Deferred until company input:** replacement of SVG illustrations with genuine
+  project and team photographs (and publication permissions for them), confirmation
+  of contact details, and a licence decision for this repository (none applied yet —
+  ownership decision pending).
 
 ## Architecture in brief
 
