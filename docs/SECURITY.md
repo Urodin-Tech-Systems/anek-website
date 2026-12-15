@@ -53,8 +53,7 @@ Rules worth knowing:
 
 ## Known limitations
 
-- The public site navigation/footer also renders around the Payload admin login screen
-  (root layout shared). It is cosmetic only; admin authorisation is unaffected. Tidying this
-  is cosmetic post-production work.
 - No production WAF/rate-limiting at the edge yet — that arrives with the hosting choice.
 - Password policy beyond Payload defaults (length enforced by Payload) is not customised.
+- Production backups and restore have not yet been rehearsed against production
+  infrastructure (see "Backups and recovery" above). This must be completed before go-live.

@@ -162,8 +162,8 @@ Open http://localhost:3107 in a normal (signed-out) window.
 3. **Services** — open the Services list, then open one service detail page
    (e.g. Civil Works). *Expected: description, included items and related
    projects show correctly.*
-4. **Projects** — open the Projects listing; test the filters (Completed /
-   Ongoing, category) if shown; open **Kasungu Trunk and District Roads** and
+4. **Projects** — open the Projects listing; test the filters shown (Completed,
+   category); open **Kasungu Trunk and District Roads** and
    one other project. *Expected: each project page shows title, location,
    status badge, summary, scope list and image. Any image labelled
    "Illustration" is original artwork, not a photograph — that is intentional.*
